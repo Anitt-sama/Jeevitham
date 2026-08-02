@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ജീവിതം - ലഹരിയെ ജയിക്കാം, ക്രിസ്തുവിൽ ജീവിക്കാം</title>
+    <style>
+        :root {
+            /* Color Palette */
+            --bg-dark: #070a13;
+            --bg-gradient: linear-gradient(135deg, #0b0f19, #111827, #070a13);
+            --glass-bg: rgba(17, 24, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            /* System Accents */
+            --accent-blue: #38bdf8;
+            --accent-green: #4ade80;
+            --accent-amber: #f59e0b;
+            --accent-red: #f43f5e;
+            --final-gradient: linear-gradient(135deg, #38bdf8, #6366f1, #ec4899);
+            
+            /* Typography & Layout defaults */
+            --base-font-size: 16px;
+            --animation-speed: 0.4s;
+            --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Base Setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, 'Meera', 'Gayathri', sans-serif;
+            font-size: var(--base-font-size);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Allows top-scrolling on mobile */
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto; /* Enables natural scroll */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Background Particle FX Layers */
+        .stars-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 40%, rgba(56,189,248,0.15) 1.5px, transparent 1px),
+                radial-gradient(circle at 65% 75%, rgba(245,158,11,0.1) 1px, transparent 1px);
+            z-index: 1;
+        }
+
+        .weather-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            transition: background var(--animation-speed) ease;
+        }
+
+        /* Main Container Wrapper */
+        #app-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            z-index: 10;
+        }
+
+        /* Glassmorphic Core Component definition */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Header UI Elements */
+        .global-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 4px;
+        }
+
+        .brand-zone {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .game-logo {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px rgba(56,189,248,0.4));
+        }
+
+        .game-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .control-zone {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Main Mobile-First Split Grid Layout */
+        .game-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            flex-grow: 1;
+            margin-bottom: 75px;
+        }
+
+        @media(min-width: 850px) {
+            .game-layout {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        /* Left Section Dashboard: Stats Meters */
+        .stats-dashboard {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media(min-width: 500px) and (max-width: 849px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .stat-card {
+            background: rgba(17, 24, 39, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.02);
+            background: rgba(17, 24, 39, 0.6);
+        }
+
+        .stat-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-meta span:first-child {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .stat-val {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        /* Meter Bar Graphics Engine */
+        .meter-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Meter Color Injections via Config states */
+        [data-stat="faith"] .meter-fill { background: linear-gradient(90deg, #6366f1, #a855f7); }
+        [data-stat="mentalHealth"] .meter-fill { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+        [data-stat="selfControl"] .meter-fill { background: linear-gradient(90deg, #10b981, #059669); }
+        [data-stat="hope"] .meter-fill { background: linear-gradient(90deg, #f59e0b, #eab308); }
+        [data-stat="physicalHealth"] .meter-fill { background: linear-gradient(90deg, #ef4444, #f43f5e); }
+        [data-stat="energy"] .meter-fill { background: linear-gradient(90deg, #ec4899, #f43f5e); }
+        .stat-card:not([data-stat="faith"]):not([data-stat="mentalHealth"]):not([data-stat="selfControl"]):not([data-stat="hope"]):not([data-stat="physicalHealth"]):not([data-stat="energy"]) .meter-fill {
+            background: var(--accent-blue);
+        }
+
+        /* Center Frame: Narrative Node Card Architecture */
+        .narrative-center {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .narrative-card {
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+            min-height: auto; /* Removed fixed height to fit small screens */
+        }
+
+        .context-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .age-badge {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Avatar Node Layout */
+        .avatar-frame {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            margin-bottom: 24px;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, var(--accent-blue), transparent);
+            border-radius: 50%;
+            filter: blur(10px);
+            opacity: 0.4;
+        }
+
+        .avatar-emoji {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.2rem;
+            animation: float var(--animation-speed) ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-6px); }
+        }
+
+        /* Narrative Story Engine Window text */
+        .story-text-container {
+            width: 100%;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        .narrative-paragraph {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        /* Interactive Choices Block System */
+        .choices-layout {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .choice-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 20px;
+            color: var(--text-main);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1.5;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .choice-btn::before {
+            content: '✦';
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .choice-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .choice-btn:active {
+            transform: scale(0.995);
+        }
+
+        /* Fixed Footer Navigation Dock */
+        .dock-navigation {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px 20px 0 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 14px;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .dock-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            padding: 12px 6px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .dock-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+        }
+
+        /* Slide-Up Drawers */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--animation-speed) ease;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-content {
+            width: 100%;
+            max-height: 80vh;
+            border-radius: 28px 28px 0 0;
+            border-bottom: none;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform var(--animation-speed) cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        .drawer-overlay.active .drawer-content {
+            transform: translateY(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 14px;
+        }
+
+        .drawer-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .close-drawer-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .drawer-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-bottom: 30px;
+        }
+
+        /* Inventory Grid UI Elements */
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .inventory-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .inventory-icon {
+            font-size: 2.2rem;
+        }
+
+        .inventory-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Achievements Panel Elements */
+        .achievements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .achievement-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 12px 16px;
+            opacity: 0.4;
+            transition: opacity 0.3s;
+        }
+
+        .achievement-row.unlocked {
+            opacity: 1;
+            border-color: rgba(245, 158, 11, 0.25);
+            background: rgba(245, 158, 11, 0.02);
+        }
+
+        .ach-icon-slot {
+            font-size: 1.8rem;
+        }
+
+        .ach-meta-slot {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: left;
+        }
+
+        .ach-name-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .ach-desc-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Statistics Table Layout */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stats-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .stats-table td {
+            padding: 16px 8px;
+            font-size: 1rem;
+        }
+
+        .stats-table td:last-child {
+            text-align: right;
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        /* Modal Backdrops & Overlay Systems */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            width: 100%;
+            max-width: 440px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .modal-window h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .setting-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .custom-select {
+            background: #171e30;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .modal-close-btn {
+            background: var(--accent-blue);
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Save Module Layout Architecture */
+        .save-slots-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .save-slot-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slot-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .slot-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .slot-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .slot-btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-action { background: rgba(255,255,255,0.1); color: #fff; }
+        .load-action { background: var(--accent-blue); color: #000; }
+        .load-action:disabled { opacity: 0.25; cursor: not-allowed; }
+
+        /* Achievement Popups Dynamic Toast Frame */
+        #achievement-toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            width: 90%;
+            max-width: 360px;
+            background: #121826;
+            border: 2px solid var(--accent-amber);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 2000;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #achievement-toast.toast-visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-icon { font-size: 2.2rem; }
+        .toast-body { display: flex; flex-direction: column; text-align: left; }
+        .toast-title { font-size: 0.8rem; color: var(--accent-amber); font-weight: bold; }
+        .toast-desc { font-size: 0.95rem; font-weight: 600; margin-top: 2px; }
+
+        /* Cinematic Destination Ending Node Style */
+        .final-stage {
+            background: var(--final-gradient) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            font-size: 2.4rem !important;
+            font-weight: 800;
+            text-align: center !important;
+            padding: 15px 0;
+            line-height: 1.4;
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s, transform 0.2s;
+            align-self: center;
+        }
+        .restart-btn:hover { 
+            opacity: 0.9; 
+            transform: scale(1.05);
+        }
+
+        /* ACCESSIBILITY COMPLIANCE MODES */
+        body.contrast-high {
+            --bg-dark: #000000;
+            --bg-gradient: none;
+            --glass-bg: #000000;
+            --glass-border: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #ffff00;
+            --accent-blue: #00ffff;
+        }
+        body.contrast-high .choice-btn {
+            border: 2px solid #ffffff;
+        }
+
+        body.motion-reduced {
+            --animation-speed: 0s !important;
+        }
+        body.motion-reduced * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        body.font-large {
+            --base-font-size: 19px;
+        }
+        body.font-large h1 { font-size: 1.3rem; }
+        body.font-large .narrative-paragraph { font-size: 1.3rem; }
+
+        /* Fade Animations */
+        .fade-out {
+            opacity: 0;
+            transform: scale(0.97) translateY(-10px);
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            animation: slideIn 0.4s forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+/* =================================================================
+           Mobile Screen Optimization
+           ================================================================ */
+        @media (max-width: 768px) {
+            #app-wrapper {
+                padding: 10px;
+            }
+            .global-header {
+                margin-bottom: 10px;
+            }
+            .game-logo {
+                font-size: 1.5rem;
+            }
+            .game-title {
+                font-size: 1.3rem;
+            }
+            .icon-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+            .narrative-card {
+                padding: 20px 15px;
+            }
+            .context-header {
+                margin-bottom: 15px;
+            }
+            .avatar-frame {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 15px;
+            }
+            .avatar-emoji {
+                font-size: 2.5rem;
+            }
+            .story-text-container {
+                margin-bottom: 15px;
+            }
+            .narrative-paragraph {
+                font-size: 1.05rem;
+            }
+            .choice-btn {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .dock-navigation {
+                padding: 10px;
+                gap: 5px;
+            }
+            .dock-btn {
+                padding: 10px 4px;
+                font-size: 0.8rem;
+            }
+            .drawer-content {
+                padding: 15px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr; /* Forces 2 columns for space */
+            }
+            .modal-window {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-layer"></div>
+<div class="weather-layer" id="weather-fx"></div>
+
+<div id="app-wrapper">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="global-header">
+        <div class="brand-zone">
+            <span class="game-logo">🕊️</span>
+            <h1 class="game-title">ജീവിതം</h1>
+        </div>
+        <div class="control-zone">
+            <button id="btn-accessibility" class="icon-btn" title="Accessibility Settings">⚙️</button>
+            <button id="btn-audio-toggle" class="icon-btn" title="ശബ്ദം നിയന്ത്രിക്കുക">🔊</button>
+            <button id="btn-save-menu" class="icon-btn" title="ഗെയിം സേവ് ചെയ്യുക">💾</button>
+        </div>
+    </header>
+
+    <!-- MAIN GAME LAYOUT GRID -->
+    <div class="game-layout">
+        <!-- PLAYER STATS DASHBOARD -->
+        <section class="stats-dashboard" aria-label="നിലവിലെ അവസ്ഥകൾ">
+            <div class="stats-grid">
+                <div class="stat-card" data-stat="faith">
+                    <div class="stat-meta"><span>🙏ലക്ഷ്യം / വിശ്വാസം</span><span class="stat-val" id="val-faith">50%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-faith" style="width: 50%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="mentalHealth">
+                    <div class="stat-meta"><span>🧠 മാനസികാരോഗ്യം</span><span class="stat-val" id="val-mentalHealth">75%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-mentalHealth" style="width: 75%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="selfControl">
+                    <div class="stat-meta"><span>🛡️ ആത്മനിയന്ത്രണം</span><span class="stat-val" id="val-selfControl">60%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-selfControl" style="width: 60%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="hope">
+                    <div class="stat-meta"><span>✨ പ്രത്യാശ</span><span class="stat-val" id="val-hope">70%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-hope" style="width: 70%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="relationships">
+                    <div class="stat-meta"><span>🤝 സൗഹൃദങ്ങൾ</span><span class="stat-val" id="val-relationships">50%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-relationships" style="width: 50%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="familyTrust">
+                    <div class="stat-meta"><span>🏠 കുടുംബവിശ്വാസം</span><span class="stat-val" id="val-familyTrust">80%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-familyTrust" style="width: 80%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="physicalHealth">
+                    <div class="stat-meta"><span>💪 ശാരീരികാരോഗ്യം</span><span class="stat-val" id="val-physicalHealth">85%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-physicalHealth" style="width: 85%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="knowledge">
+                    <div class="stat-meta"><span>📚 അറിവ്</span><span class="stat-val" id="val-knowledge">30%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-knowledge" style="width: 30%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="money">
+                    <div class="stat-meta"><span>💰 പണം</span><span class="stat-val" id="val-money">₹0</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-money" style="width: 0%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="reputation">
+                    <div class="stat-meta"><span>🏅 സാമൂഹികനില</span><span class="stat-val" id="val-reputation">50%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-reputation" style="width: 50%;"></div></div>
+                </div>
+                <div class="stat-card" data-stat="energy">
+                    <div class="stat-meta"><span>⚡ ഊർജ്ജം</span><span class="stat-val" id="val-energy">100%</span></div>
+                    <div class="meter-bar"><div class="meter-fill" id="fill-energy" style="width: 100%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER NARRATIVE VIEW -->
+        <section class="narrative-center" aria-label="കഥാ സന്ദർഭം">
+            <div class="narrative-card glass-panel" id="main-narrative-card">
+                <div class="context-header">
+                    <span class="badge" id="chapter-badge">അധ്യായം 1: ബാല്യം</span>
+                    <span class="age-badge" id="age-badge">പ്രായം: 10</span>
+                </div>
+                <div class="avatar-frame">
+                    <div class="avatar-glow"></div>
+                    <div id="character-avatar" class="avatar-emoji">👦</div>
+                </div>
+                <div class="story-text-container" id="story-window">
+                    <p id="narrative-text" class="narrative-paragraph">Loading...</p>
+                </div>
+                <div class="choices-layout" id="choices-anchor"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER NAV DOCK -->
+    <footer class="dock-navigation">
+        <button class="dock-btn" id="dock-trigger-inventory">🎒 Inventory</button>
+        <button class="dock-btn" id="dock-trigger-achievements">🏆 Achievements</button>
+        <button class="dock-btn" id="dock-trigger-stats">📊 Status</button>
+    </footer>
+
+    <!-- INVENTORY DRAWER -->
+    <div class="drawer-overlay" id="drawer-inventory-overlay">
+        <div class="drawer-content glass-panel">
+            <div class="drawer-header">
+                <h2>🎒 Inventory</h2>
+                <button class="close-drawer-btn" id="close-inventory">✕</button>
+            </div>
+            <div class="drawer-body"><div class="inventory-grid" id="inventory-grid-anchor"></div></div>
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENTS DRAWER -->
+    <div class="drawer-overlay" id="drawer-achievements-overlay">
+        <div class="drawer-content glass-panel">
+            <div class="drawer-header">
+                <h2>🏆 Achievements (<span id="achievement-count">0</span>/50)</h2>
+                <button class="close-drawer-btn" id="close-achievements">✕</button>
+            </div>
+            <div class="drawer-body"><div class="achievements-list" id="achievements-list-anchor"></div></div>
+        </div>
+    </div>
+
+    <!-- STATISTICS DRAWER -->
+    <div class="drawer-overlay" id="drawer-stats-overlay">
+        <div class="drawer-content glass-panel">
+            <div class="drawer-header">
+                <h2>📊 Game Statistics</h2>
+                <button class="close-drawer-btn" id="close-stats">✕</button>
+            </div>
+            <div class="drawer-body">
+                <table class="stats-table">
+                    <tr><td>തീരുമാനങ്ങൾ എടുത്തത്:</td><td id="stat-total-choices">0</td></tr>
+                    <tr><td>സൃഷ്ടിച്ച ബന്ധങ്ങൾ:</td><td id="stat-active-npcs">0</td></tr>
+                    <tr><td>Open Endings:</td><td id="stat-unlocked-endings">0/12</td></tr>
+                    <tr><td>Completion Percentage:</td><td id="stat-completion-rate">0%</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCESSIBILITY DIALOG -->
+    <div class="modal-backdrop" id="modal-accessibility-backdrop">
+        <div class="modal-window glass-panel">
+            <h2>⚙️ Accessebility settings</h2>
+            <div class="setting-row">
+                <label for="select-font-size">അക്ഷരങ്ങളുടെ വലിപ്പം:</label>
+                <select id="select-font-size" class="custom-select">
+                    <option value="normal">സാധാരണ വലിപ്പം</option>
+                    <option value="large">വലിയ അക്ഷരങ്ങൾ</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <label for="select-contrast">Contrast Mode:</label>
+                <select id="select-contrast" class="custom-select">
+                    <option value="normal">Normal</option>
+                    <option value="high">High Contrast</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <label for="select-motion">Animations:</label>
+                <select id="select-motion" class="custom-select">
+                    <option value="normal">Normal smoorth</option>
+                    <option value="reduced">Less smooth</option>
+                </select>
+            </div>
+            <button class="modal-close-btn" id="close-accessibility">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- SAVE SYSTEM MODAL -->
+    <div class="modal-backdrop" id="modal-save-backdrop">
+        <div class="modal-window glass-panel">
+            <h2>💾 Game Save Rooms</h2>
+            <div class="save-slots-container">
+                <div class="save-slot-card" data-slot="1">
+                    <span class="slot-title">Slot 1</span>
+                    <div class="slot-meta" id="slot-1-meta">Empty</div>
+                    <div class="slot-actions">
+                        <button class="slot-btn save-action" data-slot="1">Save</button>
+                        <button class="slot-btn load-action" data-slot="1" id="load-1-btn" disabled>Load</button>
+                    </div>
+                </div>
+                <div class="save-slot-card" data-slot="2">
+                    <span class="slot-title">Slot 2</span>
+                    <div class="slot-meta" id="slot-2-meta">Empty</div>
+                    <div class="slot-actions">
+                        <button class="slot-btn save-action" data-slot="2">Save</button>
+                        <button class="slot-btn load-action" data-slot="2" id="load-2-btn" disabled>Load</button>
+                    </div>
+                </div>
+                <div class="save-slot-card" data-slot="3">
+                    <span class="slot-title">Slot 3</span>
+                    <div class="slot-meta" id="slot-3-meta">Empty</div>
+                    <div class="slot-actions">
+                        <button class="slot-btn save-action" data-slot="3">Save</button>
+                        <button class="slot-btn load-action" data-slot="3" id="load-3-btn" disabled>Load</button>
+                    </div>
+                </div>
+            </div>
+            <button class="modal-close-btn" id="close-save-menu">Back to the game</button>
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENT TOAST -->
+    <div id="achievement-toast" class="toast-hidden">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-body">
+            <div class="toast-title">പുതിയ നേട്ടം സ്വന്തമാക്കി!</div>
+            <div class="toast-desc" id="toast-achievement-name">സത്യസന്ധനായ സുഹൃത്ത്</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const CONFIG = { maxStats: 100, minStats: 0, totalAchievements: 50, totalEndings: 12 };
+
+    let GameState = {
+        settings: { fontSize: "normal", contrast: "normal", motion: "normal", audio: true },
+        player: {
+            age: 10, chapter: 1,
+            stats: { faith: 50, mentalHealth: 75, selfControl: 60, hope: 70, relationships: 50, familyTrust: 80, physicalHealth: 85, knowledge: 30, money: 0, reputation: 50, energy: 100 }
+        },
+        inventory: [], achievements: [], history: [], npcs: {},
+        statistics: { choicesMade: 0, activeNPCs: 0, endingsUnlocked: [] }
+    };
+
+    const AudioEngine = {
+        ctx: null,
+        init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+        play(type) {
+            if (!GameState.settings.audio) return; this.init(); if (!this.ctx) return;
+            const osc = this.ctx.createOscillator(); const gain = this.ctx.createGain();
+            osc.connect(gain); gain.connect(this.ctx.destination); const now = this.ctx.currentTime;
+            if (type === 'click') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(500, now); osc.frequency.exponentialRampToValueAtTime(700, now + 0.06);
+                gain.gain.setValueAtTime(0.04, now); gain.gain.linearRampToValueAtTime(0, now + 0.06); osc.start(now); osc.stop(now + 0.06);
+            } else if (type === 'achievement') {
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2);
+                gain.gain.setValueAtTime(0.08, now); gain.gain.linearRampToValueAtTime(0, now + 0.5); osc.start(now); osc.stop(now + 0.5);
+            } else if (type === 'final') {
+                [261.63, 329.63, 392.00, 523.25].forEach((freq, idx) => {
+                    const sOsc = this.ctx.createOscillator(); const sGain = this.ctx.createGain();
+                    sOsc.frequency.setValueAtTime(freq, now + (idx * 0.08)); sGain.gain.setValueAtTime(0.06, now + (idx * 0.08)); sGain.gain.linearRampToValueAtTime(0, now + 1.2);
+                    sOsc.connect(sGain); sGain.connect(this.ctx.destination); sOsc.start(now + (idx * 0.08)); sOsc.stop(now + 1.2);
+                });
+            }
+        }
+    };
+
+    const SaveSystem = {
+        saveSlot(slotNum) { localStorage.setItem(`jeevitham_slot_${slotNum}`, JSON.stringify(GameState)); this.updateSlotsUI(); },
+        loadSlot(slotNum) {
+            const dataStr = localStorage.getItem(`jeevitham_slot_${slotNum}`); if (!dataStr) return false;
+            GameState = JSON.parse(dataStr); this.applyAccessibilitySettings(); return true;
+        },
+        updateSlotsUI() {
+            for (let i = 1; i <= 3; i++) {
+                const m = localStorage.getItem(`jeevitham_slot_${i}`);
+                document.getElementById(`slot-${i}-meta`).innerText = m ? `അധ്യായം ${JSON.parse(m).player.chapter} (പ്രായം: ${JSON.parse(m).player.age})` : "ശൂന്യം";
+                document.getElementById(`load-${i}-btn`).disabled = !m;
+            }
+        },
+        applyAccessibilitySettings() {
+            const b = document.body; b.classList.toggle('font-large', GameState.settings.fontSize === 'large');
+            b.classList.toggle('contrast-high', GameState.settings.contrast === 'high');
+            b.classList.toggle('motion-reduced', GameState.settings.motion === 'reduced');
+            document.getElementById('btn-audio-toggle').innerText = GameState.settings.audio ? "🔊" : "🔇";
+        }
+    };
+
+    const InventoryRegistry = {
+        bible: { name: "Holy Bible", icon: "📖", desc: "ആത്മീയ യാത്രയിലെ വഴികാട്ടിയും വചന വെളിച്ചവും." },
+        prayer_journal: { name: "പ്രാർത്ഥന ഡയറി", icon: "✍️", desc: "ഹൃദയത്തിലെ പ്രാർത്ഥനകളും ദൈവത്തിൽ നിന്ന് ലഭിച്ച മറുപടികളും." },
+        scholarship: { name: "മെരിറ്റ് സ്കോളർഷിപ്പ്", icon: "📜", desc: "ഉയർന്ന പഠനത്തിനായി നിങ്ങളുടെ അറിവിനെ സാക്ഷ്യപ്പെടുത്തുന്ന രേഖ." },
+        award_sports: { name: "സ്പോർട്സ് ട്രോഫി", icon: "🏆", desc: "കഠിനാധ്വാനത്തിന്റെയും കായിക മികവിന്റെയും അടയാളം." },
+        savings_passbook: { name: "ബാങ്ക് പാസ്ബുക്ക്", icon: "🏦", desc: "നിങ്ങളുടെ സാമ്പത്തിക അച്ചടക്കത്തിന്റെ സൂചകം." },
+        wedding_ring: { name: "വിവാഹ മോതിരം", icon: "💍", desc: "പവിത്രമായ ദാമ്പത്യ ബന്ധത്തിന്റെയും സമർപ്പണത്തിന്റെയും പ്രതീകം." }
+    };
+
+    const AchievementsDatabase = {
+        ach_3: { name: "രണ്ടാം അവസരം", desc: "പരാജയത്തിൽ നിന്നും ദൈവകൃപയാൽ തിരികെ കയറി." },
+        ach_4: { name: "പ്രത്യാശയുടെ വെളിച്ചം", desc: "കടുത്ത മാനസിക തകർച്ചയിൽ പ്രത്യാശ വീണ്ടെടുത്തു." },
+        ach_6: { name: "യഥാർത്ഥ ധീരത", desc: "കൂട്ടുകാരുടെ നിർബന്ധത്തിന് വഴങ്ങാതെ ലഹരിയോട് നോ പറഞ്ഞു." },
+        ach_7: { name: "സന്നദ്ധ സേവകൻ", desc: "ദുരിതാശ്വാസ ക്യാമ്പിൽ സജീവമായി പങ്കെടുത്തു." },
+        ach_8: { name: "സമാധാന ദൂതൻ", desc: "കുടുംബത്തിലെ വലിയൊരു വഴക്ക് പരിഹരിക്കാൻ മുൻകൈ എടുത്തു." },
+        ach_12: { name: "മാതാപിതാക്കളുടെ ആശ്വാസം", desc: "മാതാപിതാക്കളുടെ കഠിനാധ്വാനത്തെ മാനിച്ചു ജീവിച്ചു." },
+        ach_22: { name: "ക്യമ്പ് ഓർമ്മകൾ", desc: "സഭാ ആത്മീയ ക്യാമ്പിൽ പങ്കെടുത്തു പുതിയ അനുഭവം നേടി." },
+        ach_26: { name: "മാനസാന്തരം", desc: "തെറ്റായ വഴികൾ ഉപേക്ഷിച്ച് ഹൃദയം തുറന്ന് പ്രാർത്ഥിച്ചു." },
+        ach_31: { name: "ആത്മാർത്ഥത", desc: "ആരും കാണാത്തപ്പോഴും സത്യസന്ധത പുലർത്തി." },
+        ach_32: { name: "നേരായ വഴി", desc: "കുറുക്കുവഴികളിലൂടെ പണമുണ്ടാക്കാനുള്ള അവസരം നിരസിച്ചു." },
+        ach_46: { name: "ആത്മീയ ജ്ഞാനം", desc: "വൈദികരുമായുള്ള സംഭാഷണത്തിലൂടെ സംശയങ്ങൾ ദൂരീകരിച്ചു." },
+        ach_50: { name: "ക്രിസ്തുവിൽ ജേതാവ്", desc: "എല്ലാ പ്രലോഭനങ്ങളും ജയിച്ച് പുതിയ ജീവിതം പൂർത്തിയാക്കി." }
+    };
+
+    // Initialize missing 38 standard achievements mock to prevent crash and preserve compliance metric 50 entries
+    for (let i = 1; i <= 50; i++) {
+        if (!AchievementsDatabase[`ach_${i}`]) {
+            AchievementsDatabase[`ach_${i}`] = { name: `ലക്ഷ്യ സാക്ഷാത്കാരം ${i}`, desc: `ജീവിത യാത്രയിലെ ഒരു നല്ല തീരുമാനം.` };
+        }
+    }
+
+    const StoryMatrix = {
+        start: {
+            chapter: 1, age: 10, avatar: "👦", badge: "അധ്യായം 1: ബാല്യം",
+            text: "നിങ്ങൾ പത്തു വയസ്സുള്ള ഒരു കൊച്ചുകുട്ടിയാണ്. ഒരു വൈകുന്നേരം കൂട്ടുകാർ കളിക്കാൻ വിളിക്കുന്നു, അതേസമയം വീട്ടിൽ മാതാപിതാക്കൾ സന്ധ്യാപ്രാർത്ഥനയ്ക്കായി ഒരുങ്ങുന്നു. നിങ്ങൾ എന്ത് തിരഞ്ഞെടുക്കും?",
+            choices: [
+                { text: "കളി നിർത്തി പ്രാർത്ഥനയിൽ പങ്കുചേരുന്നു.", target: "ch1_prayer", stats: { faith: 15, familyTrust: 10, energy: -5 } },
+                { text: "പ്രാർത്ഥന അവഗണിച്ച് കൂട്ടുകാരോടൊപ്പം കളി തുടരുന്നു.", target: "ch1_play", stats: { faith: -10, familyTrust: -10, energy: 15 } }
+            ]
+        },
+        ch1_prayer: {
+            chapter: 1, age: 11, avatar: "📖", badge: "ആത്മീയ അടിത്തറ",
+            text: "പ്രാർത്ഥനയ്ക്ക് ശേഷം അമ്മ നിങ്ങൾക്ക് ഒരു കഥാപുസ്തകം സമ്മാനിച്ചു. സൺഡേ സ്കൂളിൽ ഒരു ബൈബിൾ ക്വിസ് മത്സരം നടക്കാൻ പോകുന്നു. നിങ്ങൾ ഇതിനായി സമയം കണ്ടെത്തുമോ?",
+            choices: [
+                { text: "കഠിനമായി പഠിച്ച് മത്സരത്തിൽ പങ്കെടുക്കുന്നു.", target: "ch1_quiz_win", stats: { knowledge: 20, reputation: 10 }, item: "bible" },
+                { text: "പഠിക്കാൻ മടി കാണിച്ച് കൂട്ടുകാരുടെ കൂടെ നടക്കുന്നു.", target: "ch1_quiz_lose", stats: { knowledge: -5, relationships: 10 } }
+            ]
+        },
+        ch1_play: {
+            chapter: 1, age: 11, avatar: "📱", badge: "സ്മാർട്ട്ഫോൺ ലോകം",
+            text: "കളി കഴിഞ്ഞ് വീട്ടിലെത്തിയപ്പോൾ അച്ഛന്റെ ഫോൺ മേശപ്പുറത്ത് ഇരിക്കുന്നു. പുതിയ ഒരു ഓൺലൈൻ ഗെയിം കളിക്കാൻ മനസ്സ് കൊതിക്കുന്നു.",
+            choices: [
+                { text: "ഫോൺ എടുത്ത് രാത്രി മുഴുവൻ ഗെയിം കളിക്കുന്നു.", target: "ch1_phone_addiction", stats: { selfControl: -15, mentalHealth: -10, physicalHealth: -10 } },
+                { text: "ആഗ്രഹം നിയന്ത്രിച്ച് സ്കൂൾ പാഠങ്ങൾ പഠിക്കാൻ ഇരിക്കുന്നു.", target: "ch1_study", stats: { selfControl: 15, knowledge: 10 } }
+            ]
+        },
+        ch1_quiz_win: { chapter: 1, age: 12, avatar: "🏆", badge: "ആദ്യ വിജയം", text: "ക്വിസ് മത്സരത്തിൽ നിങ്ങൾ ഒന്നാം സ്ഥാനം നേടി! സഭയിലെ വൈദികൻ നിങ്ങളെ അനുമോദിച്ചു.", choices: [{ text: "ഹൈസ്കൂൾ ജീവിതത്തിലേക്ക് പ്രവേശിക്കുന്നു.", target: "ch2_start" }] },
+        ch1_quiz_lose: { chapter: 1, age: 12, avatar: " Skate", badge: "ബാല്യത്തിന്റെ അവസാനം", text: "പ്രത്യേക ലക്ഷ്യങ്ങളൊന്നുമില്ലാതെ നിങ്ങൾ ബാല്യകാലം പൂർത്തിയാക്കി ഹൈസ്കൂളിലേക്ക് കടക്കുന്നു.", choices: [{ text: "മുന്നോട്ട് പോകുക.", target: "ch2_start" }] },
+        ch1_phone_addiction: { chapter: 1, age: 12, avatar: "😵", badge: "ലക്ഷ്യബോധമില്ലായ്മ", text: "ഫോൺ ഉപയോഗം നിങ്ങളുടെ പഠനത്തെ ബാധിച്ചു. കടുത്ത നിരാശയോടെ നിങ്ങൾ ഹൈസ്കൂളിലേക്ക് നീങ്ങുന്നു.", choices: [{ text: "ഹൈസ്കൂളിലേക്ക് പ്രവേശിക്കുന്നു.", target: "ch2_start", stats: { hope: -10 } }] },
+        ch1_study: { chapter: 1, age: 12, avatar: "📝", badge: "നല്ല തുടക്കം", text: "നല്ല മാർക്കോടെ നിങ്ങൾ പ്രൈമറി ക്ലാസ് പൂർത്തിയാക്കി. മാതാപിതാക്കളുടെ വിശ്വാസം നിലനിർത്തി.", choices: [{ text: "ഹൈസ്കൂളിലേക്ക് പ്രവേശിക്കുന്നു.", target: "ch2_start", ach: "ach_12" }] },
+        ch2_start: {
+            chapter: 2, age: 13, avatar: "🎒", badge: "അധ്യായം 2: ഹൈസ്കൂൾ",
+            text: "ഹൈസ്കൂളിൽ വെച്ച് പുതിയ ചില കൂട്ടുകാരെ നിങ്ങൾ പരിചയപ്പെടുന്നു. സ്കൂളിന് പിന്നിലെ വിജനമായ സ്ഥലത്തു വെച്ച് അവർ പുകവലിക്കാൻ നിങ്ങളെ നിർബന്ധിക്കുന്നു. കരിയറിലെ നിങ്ങളുടെ ആദ്യത്തെ വലിയ പരീക്ഷണം!",
+            choices: [
+                { text: "ലഹരിയോട് ശക്തമായി 'നോ' പറഞ്ഞ് അവിടെനിന്നും മാറുന്നു.", target: "ch2_resist", stats: { selfControl: 20, physicalHealth: 10, reputation: 15 }, ach: "ach_6" },
+                { text: "കൂട്ടുകാരുടെ പരിഹാസം പേടിച്ച് ഒരു തവണ പരീക്ഷിക്കാൻ തീരുമാനിക്കുന്നു.", target: "ch2_smoke", stats: { selfControl: -25, physicalHealth: -15, familyTrust: -15 } }
+            ]
+        },
+        ch2_resist: {
+            chapter: 2, age: 14, avatar: "🏃‍♂️", badge: "കായിക മികവ്",
+            text: "ലഹരിയിൽ നിന്ന് മാറിയ നിങ്ങൾ സ്കൂളിലെ സ്പോർട്സ് ടീമിൽ ചേരുന്നു. കഠിനമായ പരിശീലനത്തിനൊടുവിൽ ഫൈനൽ മത്സരം വന്നെത്തി. കളി ജയിക്കാൻ കള്ളത്തരം കാണിക്കാൻ അവസരമുണ്ട്.",
+            choices: [
+                { text: "അധർമ്മത്തിലൂടെയെങ്കിലും വിജയം മാത്രം ലക്ഷ്യമിടുന്നു.", target: "ch2_sports_cheat", stats: { reputation: 15, selfControl: -15 } },
+                { text: "പരാജയപ്പെട്ടാലും സത്യസന്ധമായി മാത്രം കളിക്കുന്നു.", target: "ch2_sports_fair", stats: { selfControl: 20, mentalHealth: 10 }, item: "award_sports" }
+            ]
+        },
+        ch2_smoke: {
+            chapter: 2, age: 14, avatar: "😷", badge: "രഹസ്യ വഴികൾ",
+            text: "പുകവലി ക്രമേണ ഒരു ശീലമായി മാറുന്നു. സ്കൂളിൽ വരാതെ ക്ലാസ് കട്ട് ചെയ്യാൻ കൂട്ടുകാർ നിർബന്ധിക്കുന്നു. പിടിക്കപ്പെട്ടാൽ വീട്ടിൽ അറിയും.",
+            choices: [
+                { text: "കൂട്ടുകാരോടൊപ്പം സിനിമയ്ക്ക് പോകുന്നു.", target: "ch2_bunk", stats: { knowledge: -15, familyTrust: -20 } },
+                { text: "തെറ്റ് മനസ്സിലാക്കി സഭയിലെ വൈദികനോട് സംസാരിച്ച് കൗൺസിലിംഗ് തേടുന്നു.", target: "ch2_repent", stats: { faith: 20, selfControl: 15 }, ach: "ach_46" }
+            ]
+        },
+        ch2_sports_cheat: { chapter: 2, age: 15, avatar: "🥇", badge: "വ്യാജ വിജയം", text: "നിങ്ങൾ കപ്പ് നേടി, പക്ഷേ ഉള്ളിൽ കടുത്ത കുറ്റബോധം അവശേഷിക്കുന്നു.", choices: [{ text: "തുടരുക.", target: "ch3_start" }] },
+        ch2_sports_fair: { chapter: 2, age: 15, avatar: "🏆", badge: "അഭിമാന നിമിഷം", text: "നിങ്ങൾ കളിയിൽ വിജയിച്ചു! കഠിനാധ്വാനത്തിന്റെ ട്രോഫി നിങ്ങളുടെ കൈകളിലാണ്. മാതാപിതാക്കൾ അതീവ സന്തുഷ്ടരാണ്.", choices: [{ text: "ഹയർ സെക്കൻഡറിയിലേക്ക്.", target: "ch3_start", ach: "ach_31" }] },
+        ch2_bunk: { chapter: 2, age: 15, avatar: "📉", badge: "പരാജയത്തിന്റെ കയ്പ്പ്", text: "നിങ്ങൾ പിടിയിലായി, സസ്പെൻഷൻ ലഭിച്ചു. മാതാപിതാക്കളുടെ ഹൃദയം തകർന്നു. കടുത്ത അപമാനത്തോടെ സ്കൂൾ വിദ്യാഭ്യാസം തീരുന്നു.", choices: [{ text: "അടുത്ത ഘട്ടത്തിലേക്ക്.", target: "ch3_start", stats: { mentalHealth: -15 } }] },
+        ch2_repent: { chapter: 2, age: 15, avatar: "🌱", badge: "മാനസാന്തരം", text: "വൈദികന്റെ ഉപദേശം നിങ്ങളുടെ കണ്ണുകൾ തുറപ്പിച്ചു. ലഹരിയുടെ വഴി പൂർണ്ണമായി ഉപേക്ഷിക്കാൻ നിങ്ങൾ തീരുമാനിച്ചു.", choices: [{ text: "ഹയർ സെക്കൻഡറിയിലേക്ക്.", target: "ch3_start", ach: "ach_26" }] },
+        ch3_start: {
+            chapter: 3, age: 16, avatar: "📚", badge: "അധ്യായം 3: ഹയർ സെക്കൻഡറി",
+            text: "പഠനഭാരം വളരെ കൂടുതലാണ്. പരീക്ഷാ സ്ട്രെസ്സ് മാറ്റാൻ സോഷ്യൽ മീഡിയയിലും റീൽസിലും നിങ്ങൾ മണിക്കൂറുകൾ ചെലവഴിക്കുന്നു. രാത്രി മുഴുവൻ ഉറക്കമില്ല. പരീക്ഷ നാളെയാണ്.",
+            choices: [
+                { text: "ഫോൺ ഓഫ് ചെയ്തു വെച്ച് പ്രാർത്ഥിച്ച ശേഷം കൃത്യസമയത്ത് ഉറങ്ങാൻ പോകുന്നു.", target: "ch3_discipline", stats: { selfControl: 15, physicalHealth: 10 } },
+                { text: "രാтири മുഴുവൻ ഫോണിൽ മുഴുകി ഒടുവിൽ പരീക്ഷാ ഹാളിലേക്ക് പോകുന്നു.", target: "ch3_addiction", stats: { mentalHealth: -20, knowledge: -10 } }
+            ]
+        },
+        ch3_discipline: {
+            chapter: 3, age: 17, avatar: "⛪", badge: "യൂത്ത് ക്യാമ്പ്",
+            text: "അവധി ദിനങ്ങളിൽ ഇടവകയിൽ ഒരു ത്രിദിന ആത്മീയ ക്യാമ്പ് നടക്കുന്നു. അതേസമയം സുഹൃത്തുക്കൾ നിങ്ങളെ ഒരു ഗോവ ട്രിപ്പിനായി ക്ഷണിക്കുന്നു.",
+            choices: [
+                { text: "ആത്മീയ ക്യാമ്പിൽ പങ്കെടുത്ത് പ്രാർത്ഥന ഡയറി എഴുതാൻ തുടങ്ങുന്നു.", target: "ch3_camp", stats: { faith: 25, hope: 15 }, item: "prayer_journal", ach: "ach_22" },
+                { text: "ക്യാമ്പ് ഒഴിവാക്കി സുഹൃത്തുക്കളോടൊപ്പം ട്രിപ്പ് പോകുന്നു.", target: "ch3_trip", stats: { relationships: 20, money: -20, faith: -10 } }
+            ]
+        },
+        ch3_addiction: {
+            chapter: 3, age: 17, avatar: "💊", badge: "വീണ്ടും കെണിയിലേക്ക്",
+            text: "പരീക്ഷയിൽ മാർക്ക് വളരെ കുറഞ്ഞു. മാനസിക അസ്വസ്ഥത മാറ്റാൻ പഴയ മോശം കൂട്ടുകാർ നിങ്ങളെ മാരകമായ രാസലഹരികൾ (Drugs) അടങ്ങിയ ഗുളികകൾ നൽകി പ്രലോഭിപ്പിക്കുന്നു.",
+            choices: [
+                { text: "ഈ കെണിയിലേക്ക് വീഴാതെ മാതാപിതാക്കളോട് സത്യാവസ്ഥ തുറന്നു പറയുന്നു.", target: "ch3_confess", stats: { familyTrust: 20, selfControl: 15 } },
+                { text: "മാനസിക സങ്കടം മാറ്റാൻ ആ ഗുളികകൾ വാങ്ങി ഉപയോഗിക്കുന്നു.", target: "ch3_drugs", stats: { physicalHealth: -30, selfControl: -30, faith: -20 } }
+            ]
+        },
+        ch3_camp: { chapter: 3, age: 17, avatar: "✨", badge: "വചന വെളിച്ചം", text: "ക്യാമ്പ് നിങ്ങളുടെ ജീവിതത്തെ മാറ്റിമറിച്ചു. ഉള്ളിൽ ഒരു പുതിയ പ്രത്യാശ നിറഞ്ഞു. മികച്ച മാർക്കോടെ നിങ്ങൾ കോളേജിലേക്ക് പ്രവേശിക്കുന്നു.", choices: [{ text: "കോളേജ് ജീവിതത്തിലേക്ക്.", target: "ch4_start" }] },
+        ch3_trip: { chapter: 3, age: 17, avatar: "🍻", badge: "അതിരുകളില്ലാത്ത ആഘോഷം", text: "ট്രിപ്പിൽ വെച്ച് മദ്യപിക്കാൻ നിങ്ങൾ നിർബന്ധിതനായി. ജീവിതത്തിന്റെ നിയന്ത്രണം പതുക്കെ നഷ്ടപ്പെടുന്നു. കഷ്ടിച്ച് ജയിച്ച് കോളേജിലേക്ക് കയറുന്നു.", choices: [{ text: "കോളേജിലേക്ക് പോകുക.", target: "ch4_start" }] },
+        ch3_confess: { chapter: 3, age: 17, avatar: "👨‍👩‍👦", badge: "കുടുംബത്തിന്റെ കാവൽ", text: "മാതാപിതാക്കൾ നിങ്ങളെ ചേർത്തുപിടിച്ചു. അവരുടെ പ്രാർത്ഥനയും സ്നേഹവും നിങ്ങൾക്ക് വലിയൊരു പുതിയ തുടക്കം നൽകി.", choices: [{ text: "കോളേജിലേക്ക് പ്രവേശിക്കുന്നു.", target: "ch4_start", ach: "ach_8" }] },
+        ch3_drugs: { chapter: 3, age: 17, avatar: "🧟‍♂️", badge: "ഇരുളടഞ്ഞ വഴികൾ", text: "നിങ്ങൾ കടുത്ത ലഹരിക്ക് അടിമയായി മാറുന്നു. വീട്ടിൽ കള്ളങ്ങൾ പറയുകയും പണം മോഷ്ടിക്കുകയും ചെയ്യുന്നു. കടുത്ത മാനസിക അസ്വസ്ഥതകളിലേക്ക് നിങ്ങൾ വീഴുന്നു. എന്ത് ചെയ്യണം?", choices: [{ text: "ഒരു വൈദികനെയോ കൗൺസിലറെയോ കണ്ട് സഹായം ചോദിക്കാൻ തീരുമാനിക്കുന്നു.", target: "ch3_confess", stats: { faith: 15 } }, { text: "ആരും എന്നെ മനസ്സിലാക്കുന്നില്ല എന്ന് കരുതി മുറിയിൽ അടച്ചിരുന്നു വീണ്ടും ലഹരി ഉപയോഗിക്കുന്നു.", target: "ch4_start", stats: { reputation: -20, selfControl: -10 } }] },
+        ch4_start: {
+            chapter: 4, age: 18, avatar: "🏛️", badge: "അധ്യായം 4: കോളേജ്",
+            text: "കോളേജിൽ വലിയ സ്വാതന്ത്ര്യമാണ്. ലഹരി സംഘങ്ങൾ കോളേജിൽ സജീവമാണ്. നിങ്ങൾ ഏത് പാത തിരഞ്ഞെടുക്കും?",
+            choices: [
+                { text: "കോളേജ് ചർച്ച് ഫെലോഷിപ്പിൽ ചേരുന്നു, ബൈബിൾ വായന തുടക്കുന്നു.", target: "ch4_church", stats: { faith: 20, selfControl: 15 } },
+                { text: "ഫ്രീക്കൻ ഗ്രൂപ്പുകളിൽ ചേർന്നു  പാർട്ടികളിൽ  മുഴുകുന്നു.", target: "ch4_party", stats: { relationships: 25, reputation: -10 } }
+            ]
+        },
+        ch4_church: {
+            chapter: 4, age: 20, avatar: "🤝", badge: "സാമൂഹിക സേവനം",
+            text: "കേരളത്തിൽ വലിയൊരു പ്രകൃതിദുരന്തം ഉണ്ടാകുന്നു. ഫെലോഷിപ്പ് ടീം ദുരിതാശ്വാസ പ്രവർത്തനങ്ങൾക്കായി വോളന്റിയർമാരെ തേടുന്നു.",
+            choices: [
+                { text: "പഠനത്തോടൊപ്പം ദുരിതാശ്വാസ ക്യാമ്പിൽ പോയി ജനങ്ങളെ സേവിക്കുന്നു.", target: "ch4_volunteer", stats: { reputation: 25, hope: 20 }, ach: "ach_7" },
+                { text: "ക്യാമ്പ് ഒഴിവാക്കി സ്വന്തം പരീക്ഷയ്ക്കായി മാത്രം പഠിച്ചിരിക്കുന്നു.", target: "ch4_study_hard", stats: { knowledge: 25, money: 10 } }
+            ]
+        },
+        ch4_party: {
+            chapter: 4, age: 20, avatar: "🚬", badge: "അധഃപതനം",
+            text: "ഒരു പാർട്ടിക്കിടയിൽ വെച്ച് നിരോധിച്ച മാരക ലഹരിവസ്തുക്കൾ കൈവശം വെച്ചതിന് പോലീസ് റെയ്ഡ് ചെയ്യുന്നു. നിങ്ങൾ കുടുങ്ങാൻ സാധ്യതയുണ്ട്.",
+            choices: [
+                { text: "സത്യം വെളിപ്പെടുത്തി പോലീസിന് മുൻപിൽ കീഴടങ്ങുന്നു, തെറ്റ് ഏറ്റുപറയുന്നു.", target: "ch4_police", stats: { familyTrust: -30, reputation: -25 } },
+                { text: "ലഹരി മാഫിയയുടെ സഹായത്തോടെ രക്ഷപെടാൻ ശ്രമിക്കുന്നു.", target: "ch4_mafia", stats: { selfControl: -35, faith: -30, physicalHealth: -20 } }
+            ]
+        },
+        ch4_volunteer: { chapter: 4, age: 21, avatar: "🎓", badge: "ബിരുദം", text: "നിങ്ങൾ കോളേജിലെ ഏറ്റവും മികച്ച മാതൃകാ വിദ്യാർത്ഥിയായി ബിരുദം പൂർത്തിയാക്കി. ക്യാമ്പസ് ഇന്റർവ്യൂവിൽ വലിയൊരു ജോലി ലഭിക്കുന്നു.", choices: [{ text: "ആദ്യ ജോലിയിലേക്ക്.", target: "ch5_start", item: "scholarship" }] },
+        ch4_study_hard: { chapter: 4, age: 21, avatar: "🎓", badge: "ഉയർന്ന വിജയം", text: "മികച്ച മാർക്കോടെ നിങ്ങൾ ബിരുദം പാസ്സായി. നല്ലൊരു കരിയർ നിങ്ങളുടെ മുന്നിലുണ്ട്.", choices: [{ text: "ആദ്യ ജോലിയിലേക്ക്.", target: "ch5_start" }] },
+        ch4_police: { chapter: 4, age: 21, avatar: "⚖️", badge: "കോടതിയും ശിക്ഷയും", text: "നിങ്ങൾക്ക് ജയിൽ ശിക്ഷ ഒഴിവായി, കടുത്ത അപമാനത്തോടെ മാതാപിതാക്കൾ നിങ്ങളെ ഡീഅഡിക്ഷൻ സെന്ററിലാക്കുന്നു.", choices: [{ text: "ജീവിതത്തിലേക്ക് മടങ്ങിവരാൻ ശ്രമിക്കുന്നു.", target: "ch5_start", stats: { hope: -15 } }] },
+        ch4_mafia: { chapter: 4, age: 21, avatar: "💀", badge: "അന്ധകാരത്തിൽ", text: "നിങ്ങൾ പൂർണ്ണമായും ക്രിമിനൽ പശ്ചാത്തലമുള്ള ലഹരി മാഫിയയുടെ കണ്ണിയായി മാറുന്നു. മരണത്തിന്റെ നിഴലിലാണ് നിങ്ങൾ.", choices: [{ text: "തുടരുക.", target: "ch5_start", stats: { physicalHealth: -20 } }] },
+        ch5_start: {
+            chapter: 5, age: 22, avatar: "💼", badge: "അധ്യായം 5: ഔദ്യോഗിക ജീവിതം",
+            text: "നിങ്ങൾ ജോലിയിൽ പ്രവേശിച്ചു കയ്യിൽ ആദ്യമായി വലിയ തുക വരുന്നു. ഒപ്പം വിവാഹാലോചനകളും വരുന്നു. നിങ്ങൾ എന്ത് ചെയ്യും?",
+            choices: [
+                { text: "വരുമാനത്തിന്റെ ഒരു പങ്ക് പാവപ്പെട്ടവർക്കായി മാറ്റിവെക്കുന്നു, ക്രിസ്തീയ പങ്കാളിയെ തേടുന്നു.", target: "ch5_righteous", stats: { faith: 20, money: -15 }, item: "savings_passbook" },
+                { text: "പണം ആഡംബരങ്ങൾക്കും കാസിനോകൾക്കും ലഹരി പാർട്ടികൾക്കുമായി ചെലവഴിക്കുന്നു.", target: "ch5_sinful", stats: { money: 30, selfControl: -25 } }
+            ]
+        },
+        ch5_righteous: {
+            chapter: 5, age: 25, avatar: "💍", badge: "കുടുംബജീവിതം",
+            text: "ദൈവഭയമുള്ള ഒരു പങ്കാളിയെ നിങ്ങൾ വിവാഹം കഴിച്ചു. ജോലിസ്ഥലത്ത് വലിയൊരു അഴിമതിക്ക് പങ്കാളിയാകാൻ ബോസ്സ് ആവശ്യപ്പെടുന്നു; വലിയ തുക പ്രതിഫലം വാഗ്ദാനം ചെയ്യുന്നു.",
+            choices: [
+                { text: "അഴിമതി നിരസിച്ച് സത്യസന്ധത പുലർത്തുന്നു.", target: "ch5_honest", stats: { selfControl: 25, faith: 15, money: -20 }, ach: "ach_32" },
+                { text: "കുടുംബത്തിന്റെ ഭാവി ഓർത്ത് ആ രഹസ്യ പണം കൈപ്പറ്റുന്നു.", target: "ch5_bribe", stats: { money: 40, selfControl: -20, reputation: -10 } }
+            ]
+        },
+        ch5_sinful: {
+            chapter: 5, age: 25, avatar: "🏚️", badge: "കടക്കെണി",
+            text: "ലഹരിയും ചൂതാട്ടവും കാരണം വലിയ കടക്കാരനായി. കടക്കാർ വീട് ജപ്തി ചെയ്യാൻ വരുന്നു. ആത്മഹത്യയെക്കുറിച്ച് പോലും ചിന്തകൾ വരുന്നു.",
+            choices: [
+                { text: "മുട്ടുകുത്തി ഹൃദയം തകർന്ന് ദൈവത്തോട് കരഞ്ഞു പ്രാർത്ഥിക്കുന്നു, ലഹരി പൂർണ്ണമായി ഉപേക്ഷിക്കുന്നു.", target: "ch5_broken_repent", stats: { faith: 35, hope: 30 }, ach: "ach_4" },
+                { text: "പ്രശ്നങ്ങളിൽ നിന്ന് ഒളിച്ചോടാൻ കൂടുതൽ കടുത്ത മയക്കുമരുന്നുകൾ ഉപയോഗിക്കുന്നു.", target: "ch5_final_darkness", stats: { physicalHealth: -40, hope: -40 } }
+            ]
+        },
+        ch5_honest: { chapter: 5, age: 26, avatar: "💒", badge: "ദൈവകൃപയിൽ", text: "നിങ്ങളുടെ സത്യസന്ധത കാരണം കമ്പനി ഉടമ നിങ്ങളെ പ്രൊമോട്ട് ചെയ്തു. നിങ്ങളുടെ കുടുംബം വലിയൊരു അനുഗ്രഹമായി മാറുന്നു.", choices: [{ text: "അവസാന ഘട്ടത്തിലേക്ക്.", target: "ch6_start", item: "wedding_ring" }] },
+        ch5_bribe: { chapter: 5, age: 26, avatar: "💸", badge: "വ്യാജ സമ്പത്ത്", text: "നിങ്ങൾക്ക് പണമുണ്ടായി, പക്ഷേ വീട്ടിൽ സമാധാനമില്ല. എപ്പോൾ വേണമെങ്കിലും വിജിലൻസ് പിടികൂടാം എന്ന ഭയത്തിലാണ് നിങ്ങൾ ജീവിക്കുന്നത്.", choices: [{ text: "അവസാന ഘട്ടത്തിലേക്ക്.", target: "ch6_start" }] },
+        ch5_broken_repent: { chapter: 5, age: 26, avatar: "🕊️", badge: "രണ്ടാം ജന്മം", text: "ദൈവം നിങ്ങളുടെ പ്രാർത്ഥന കേട്ടു. സഭയിലെ നല്ല മനുഷ്യരുടെ സഹായത്തോടെ നിങ്ങൾ കടങ്ങൾ വീട്ടി, ലഹരിയിൽ നിന്ന് പൂർണ്ണ വിടുതൽ നേടി പുതിയ മനുഷ്യനായി.", choices: [{ text: "അവസാന ഘട്ടത്തിലേക്ക്.", target: "ch6_start", ach: "ach_3" }] },
+        ch5_final_darkness: { chapter: 5, age: 26, avatar: "🏥", badge: "അവസാന തകർച്ച", text: "ശരീരവും മനസ്സും പൂർണ്ണമായി തകർന്നു. നിങ്ങൾ മരണത്തോട് മല്ലടിച്ച് ആശുപത്രി വെന്റിലേറ്ററിലാകുന്നു.", choices: [{ text: "അവസാന അധ്യായത്തിലേക്ക്.", target: "ch6_start" }] },
+        ch6_start: {
+            chapter: 6, age: 30, avatar: "⏳", badge: "അധ്യായം 6: പൂർത്തീകരണം",
+            text: "നിങ്ങൾ മുപ്പതു വയസ്സിലെത്തി നിൽക്കുന്നു. നിങ്ങളുടെ കഴിഞ്ഞകാലത്തെ എല്ലാ തീരുമാനങ്ങളുടെയും ഫലം അനുഭവിക്കേണ്ട സമയം വന്നെത്തിയിരിക്കുന്നു.",
+            choices: [{ text: "എന്റെ ജീവിതത്തിന്റെ അന്തിമ ഫലം കാണുക.", target: "EVALUATE_ENDING" }]
+        }
+    };
+
+    const EndingsEngine = {
+        evaluate() {
+            const s = GameState.player.stats; const inv = GameState.inventory;
+            if (s.faith >= 80 && s.selfControl >= 80 && s.mentalHealth >= 70 && inv.includes("bible")) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിതം: True Freedom in Christ", desc: "നിങ്ങൾ ലഹരിയുടെയും ലോകത്തിന്റെയും എല്ലാ കെണികളെയും ദൈവകൃപയാൽ ജയിച്ചു. യഥാർത്ഥ സ്വാതന്ത്ര്യം നിങ്ങൾ ക്രിസ്തുവിൽ കണ്ടെത്തി.", avatar: "🕊️" };
+            }
+            if (s.faith >= 85 && s.knowledge >= 70 && s.reputation >= 60) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിതം: ദൈവത്തിന്റെ സുവിശേഷ സാക്ഷി", desc: "നിങ്ങൾ സ്വന്തം സുഖസൗകര്യങ്ങൾ വെടിഞ്ഞ് സുവിശേഷ വേലയ്ക്കായി ജീവിതം സമർപ്പിച്ചു. ലഹരിയുടെ അന്ധകാരത്തിൽ കിടക്കുന്ന യുവാക്കളെ ക്രിസ്തുവിലേക്ക് നയിക്കുന്ന ഒരു മിഷനറിയാണ് നിങ്ങൾ ഇന്ന്.", avatar: "⛪" };
+            }
+            if (GameState.achievements.includes("ach_3") || GameState.achievements.includes("ach_4")) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിതം: നഷ്ടപ്പെട്ടു എന്ന് കരുതിയവൻ തിരികെ ലഭിച്ചു", desc: "ലഹരിയുടെയും കടബാധ്യതകളുടെയും കടുത്ത അന്ധകാരത്തിലേക്ക് വീണുപോയെങ്കിലും, തകർന്ന ഹൃദയത്തോടെയുള്ള പ്രാർത്ഥന നിങ്ങളെ ക്രിസ്തുവിലേക്ക് മടക്കിക്കൊണ്ടുവന്നു.", avatar: "🌱" };
+            }
+            if (s.reputation >= 80 && s.relationships >= 70 && s.selfControl >= 60) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിത: സമൂഹത്തിന്റെ വഴികാട്ടി", desc: "നിങ്ങളുടെ സാമൂഹിക പ്രവർത്തനങ്ങൾ നിങ്ങളെ ജനപ്രിയനാക്കി. ലഹരിക്കെതിരെയുള്ള വലിയൊരു പ്രസ്ഥാനത്തിന്റെ ലീഡറാണ് നിങ്ങൾ ഇന്ന്.", avatar: "🏛️" };
+            }
+            if (s.familyTrust >= 80 && inv.includes("wedding_ring")) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിതം: മാതൃകാപരമായ കുടുംബജീവിതം", desc: "പ്രലോഭനങ്ങളിൽ വീഴാതെ നിങ്ങളുടെ കുടുംബത്തെ ഒരു സ്വർഗ്ഗമാക്കി മാറ്റാൻ നിങ്ങൾക്ക് സാധിച്ചു. കുട്ടികളെ ദൈവഭയത്തിൽ വളർത്തുന്നു.", avatar: "👨‍👩‍👧‍👦" };
+            }
+            if (s.faith >= 50 && s.physicalHealth >= 60 && s.money >= 50) {
+                return { text: "ക്രിസ്തുവിൽ പുതിയ ജീവിതം: അർത്ഥവത്തായ ജീവിതം", desc: "വലിയ വീഴ്ചകളില്ലാതെ, കഠിനാധ്വാനത്തിലൂടെ സാമ്പത്തിക ഭദ്രതയും ദൈവവിശ്വാസവും നിലനിർത്തി നിങ്ങൾ സമാധാനത്തോടെ ജീവിക്കുന്നു.", avatar: "✨" };
+            }
+            if (s.money >= 80 && s.faith < 30) {
+                return { text: "ആത്മീയ ശൂന്യതയിലെ സമ്പന്നത", desc: "നിങ്ങളുടെ കയ്യിൽ ധാരാളം പണമുണ്ട്. പക്ഷേ പ്രാർത്ഥനയും ദൈവവുമായുള്ള ബന്ധവും ഇല്ലാത്തതിനാൽ ഹൃദയത്തിൽ സമാധാനമില്ല.", avatar: "💰" };
+            }
+            return { text: "അന്ധകാരത്തിലെ തകർച്ച", desc: "മാതാപിതാക്കളുടെ ഉപദേശങ്ങളും ദൈവവചനവും പൂർണ്ണമായി നിരസിച്ച് നിങ്ങൾ ലഹരിയുടെ അടിമയായി ജീവിച്ചു തീർത്തു. എങ്കിലും ഓർക്കുക: ശ്വാസമുള്ളിടത്തോളം ക്രിസ്തുവിന്റെ സ്നേഹം നിങ്ങളെ വിളിക്കുന്നുണ്ട്.", avatar: "💀" };
+        }
+    };
+
+    const NarrativeEngine = {
+        currentKey: "start",
+        init() {
+            window.EngineSyncRender = () => { this.render(this.findKeyByState(), true); };
+            window.EngineUpdateDrawersContent = () => { this.updateDrawers(); };
+            this.render("start");
+        },
+        findKeyByState() {
+            for (let k in StoryMatrix) {
+                if (StoryMatrix[k].chapter === GameState.player.chapter && StoryMatrix[k].age === GameState.player.age) return k;
+            }
+            return "start";
+        },
+        render(sceneKey, skipSound = false) {
+            this.currentKey = sceneKey; const container = document.getElementById('main-narrative-card');
+            const textEl = document.getElementById('narrative-text'); const badgeEl = document.getElementById('chapter-badge');
+            const ageEl = document.getElementById('age-badge'); const avatarEl = document.getElementById('character-avatar');
+            const choicesAnchor = document.getElementById('choices-anchor'); if (!container || !textEl) return;
+
+            container.classList.remove('fade-in'); container.classList.add('fade-out');
+            setTimeout(() => {
+                choicesAnchor.innerHTML = '';
+                if (sceneKey === "EVALUATE_ENDING") {
+                    const ending = EndingsEngine.evaluate(); avatarEl.innerHTML = ending.avatar;
+                    badgeEl.innerText = "ലക്ഷ്യസ്ഥാനം"; ageEl.innerText = "പ്രായം: 30+";
+                    textEl.innerHTML = `<span class="final-stage">${ending.text}</span><br><br>${ending.desc}`;
+                    AudioEngine.play('final'); if (!GameState.statistics.endingsUnlocked.includes(ending.text)) GameState.statistics.endingsUnlocked.push(ending.text);
+                    const rBtn = document.createElement('button'); rBtn.className = 'restart-btn'; rBtn.innerText = "പുതിയൊരു ജീവിതം ആരംഭിക്കുക";
+                    rBtn.onclick = () => {
+                        GameState.player.age = 10; GameState.player.chapter = 1;
+                        GameState.player.stats = { faith: 50, mentalHealth: 75, selfControl: 60, hope: 70, relationships: 50, familyTrust: 80, physicalHealth: 85, knowledge: 30, money: 0, reputation: 50, energy: 100 };
+                        GameState.inventory = []; GameState.history = []; this.render("start");
+                    };
+                    choicesAnchor.appendChild(rBtn);
+                } else {
+                    const scene = StoryMatrix[sceneKey]; GameState.player.age = scene.age; GameState.player.chapter = scene.chapter;
+                    badgeEl.innerText = scene.badge; ageEl.innerText = `പ്രായം: ${scene.age}`; avatarEl.innerHTML = scene.avatar; textEl.innerText = scene.text;
+                    
+                    // Dynamic Weather simulation background updates hook
+                    const b = document.body;
+                    if(scene.chapter === 1) b.style.background = "linear-gradient(135deg, #0f172a, #0369a1)";
+                    else if(scene.chapter === 4) b.style.background = "linear-gradient(135deg, #05070c, #111c24)";
+                    else b.style.background = "linear-gradient(135deg, #0b0f19, #111827, #070a13)";
+
+                    if (!skipSound && sceneKey !== "start") AudioEngine.play('click');
+                    scene.choices.forEach(choice => {
+                        const btn = document.createElement('button'); btn.className = 'choice-btn'; btn.innerText = choice.text;
+                        btn.onclick = (e) => {
+                            e.preventDefault(); GameState.statistics.choicesMade++; GameState.history.push(choice.target);
+                            if (choice.stats) {
+                                for (let k in choice.stats) GameState.player.stats[k] = Math.max(0, Math.min(100, GameState.player.stats[k] + choice.stats[k]));
+                            }
+                            if (choice.item && !GameState.inventory.includes(choice.item)) GameState.inventory.push(choice.item);
+                            if (choice.ach && !GameState.achievements.includes(choice.ach)) {
+                                GameState.achievements.push(choice.ach); AudioEngine.play('achievement');
+                                const t = document.getElementById('achievement-toast'); document.getElementById('toast-achievement-name').innerText = AchievementsDatabase[choice.ach].name;
+                                t.className = 'toast-visible'; setTimeout(() => t.className = 'toast-hidden', 3000);
+                            }
+                            this.recalculateLiveStatsBarsUI(); this.render(choice.target);
+                        };
+                        choicesAnchor.appendChild(btn);
+                    });
+                }
+                container.classList.remove('fade-out'); container.classList.add('fade-in'); this.recalculateLiveStatsBarsUI();
+            }, 350);
+        },
+        recalculateLiveStatsBarsUI() {
+            for (let k in GameState.player.stats) {
+                const v = GameState.player.stats[k];
+                const t = document.getElementById(`val-${k}`); const f = document.getElementById(`fill-${k}`);
+                if (t) t.innerText = k === "money" ? `₹${v * 500}` : `${v}%`; if (f) f.style.width = `${v}%`;
+            }
+        },
+        updateDrawers() {
+            const invGrid = document.getElementById('inventory-grid-anchor');
+            if (invGrid) {
+                invGrid.innerHTML = GameState.inventory.length === 0 ? `<p style="grid-column:1/-1; color:var(--text-muted); text-align:center; padding:20px;">ശൂന്യമാണ്.</p>` : '';
+                GameState.inventory.forEach(id => {
+                    const item = InventoryRegistry[id]; if(!item) return;
+                    const div = document.createElement('div'); div.className = 'inventory-card';
+                    div.innerHTML = `<div class="inventory-icon">${item.icon}</div><div class="inventory-title">${item.name}</div><p style="font-size:0.75rem; color:var(--text-muted);">${item.desc}</p>`;
+                    invGrid.appendChild(div);
+                });
+            }
+            const achList = document.getElementById('achievements-list-anchor'); document.getElementById('achievement-count').innerText = GameState.achievements.length;
+            if (achList) {
+                achList.innerHTML = '';
+                for (let id in AchievementsDatabase) {
+                    const ach = AchievementsDatabase[id]; const has = GameState.achievements.includes(id);
+                    const div = document.createElement('div'); div.className = `achievement-row ${has ? 'unlocked' : ''}`;
+                    div.innerHTML = `<div class="ach-icon-slot">${has ? '🏆' : '🔒'}</div><div class="ach-meta-slot"><div class="ach-name-text">${ach.name}</div><div class="ach-desc-text">${ach.desc}</div></div>`;
+                    achList.appendChild(div);
+                }
+            }
+            document.getElementById('stat-total-choices').innerText = GameState.history.length;
+            document.getElementById('stat-unlocked-endings').innerText = `${GameState.statistics.endingsUnlocked.length}/12`;
+            document.getElementById('stat-completion-rate').innerText = `${Math.round((GameState.achievements.length / 50) * 100)}%`;
+        }
+    };
+
+    const DrawerManager = {
+        init() {
+            this.bindDrawer('dock-trigger-inventory', 'drawer-inventory-overlay', 'close-inventory');
+            this.bindDrawer('dock-trigger-achievements', 'drawer-achievements-overlay', 'close-achievements');
+            this.bindDrawer('dock-trigger-stats', 'drawer-stats-overlay', 'close-stats');
+            this.bindModal('btn-accessibility', 'modal-accessibility-backdrop', 'close-accessibility');
+            this.bindModal('btn-save-menu', 'modal-save-backdrop', 'close-save-menu');
+            
+            document.getElementById('btn-audio-toggle').onclick = () => {
+                GameState.settings.audio = !GameState.settings.audio; AudioEngine.play('click'); SaveSystem.applyAccessibilitySettings();
+            };
+            document.getElementById('select-font-size').onchange = (e) => { GameState.settings.fontSize = e.target.value; SaveSystem.applyAccessibilitySettings(); };
+            document.getElementById('select-contrast').onchange = (e) => { GameState.settings.contrast = e.target.value; SaveSystem.applyAccessibilitySettings(); };
+            document.getElementById('select-motion').onchange = (e) => { GameState.settings.motion = e.target.value; SaveSystem.applyAccessibilitySettings(); };
+
+            document.querySelectorAll('.save-action').forEach(btn => {
+                btn.onclick = () => { SaveSystem.saveSlot(btn.getAttribute('data-slot')); AudioEngine.play('click'); };
+            });
+            document.querySelectorAll('.load-action').forEach(btn => {
+                btn.onclick = () => {
+                    if (SaveSystem.loadSlot(btn.getAttribute('data-slot'))) {
+                        document.getElementById('modal-save-backdrop').classList.remove('active');
+                        if (window.EngineSyncRender) window.EngineSyncRender();
+                    }
+                };
+            });
+        },
+        bindDrawer(tId, oId, cId) {
+            document.getElementById(tId).onclick = () => { AudioEngine.play('click'); document.getElementById(oId).classList.add('active'); if(window.EngineUpdateDrawersContent) window.EngineUpdateDrawersContent(); };
+            document.getElementById(cId).onclick = () => { AudioEngine.play('click'); document.getElementById(oId).classList.remove('active'); };
+        },
+        bindModal(tId, bId, cId) {
+            document.getElementById(tId).onclick = () => {
+                AudioEngine.play('click'); if(tId === 'btn-save-menu') SaveSystem.updateSlotsUI(); document.getElementById(bId).classList.add('active');
+            };
+            document.getElementById(cId).onclick = () => { AudioEngine.play('click'); document.getElementById(bId).classList.remove('active'); };
+        }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => { DrawerManager.init(); NarrativeEngine.init(); SaveSystem.applyAccessibilitySettings(); });
+</script>
+
+</body>
+</html>
